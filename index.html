@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gracielli </title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(120, 0, 20, 0.25), transparent 35%),
+        linear-gradient(180deg, #06111f, #081827, #0d2236);
+      color: white;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .web {
+      position: fixed;
+      width: 260px;
+      opacity: 0.08;
+      z-index: 0;
+    }
+
+    .web1 {
+      top: 0;
+      left: 0;
+    }
+
+    .web2 {
+      bottom: 0;
+      right: 0;
+      transform: rotate(180deg);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+      padding: 30px 20px 60px;
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .spider-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      animation: swing 3s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    @keyframes swing {
+      0%,100% {
+        transform: rotate(4deg);
+      }
+      50% {
+        transform: rotate(-4deg);
+      }
+    }
+
+    h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .highlight {
+      color: #7f001c;
+      text-shadow: 0 0 20px rgba(127, 0, 28, 0.4);
+    }
+
+    .subtitle {
+      max-width: 600px;
+      font-size: 1.1rem;
+      opacity: 0.85;
+      line-height: 1.8;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 30px;
+      margin-top: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    }
+
+    .title {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #b1123b;
+    }
+
+    .message-box {
+      min-height: 250px;
+      border: 1px dashed rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1rem;
+      opacity: 0.7;
+      line-height: 1.9;
+    }
+
+    .mission {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+    }
+
+    .mission-card {
+      background: rgba(255,255,255,0.04);
+      border-radius: 18px;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .mission-card span {
+      display: block;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .annoy-box {
+      margin-top: 50px;
+      text-align: center;
+      position: relative;
+      min-height: 250px;
+    }
+
+    .question {
+      font-size: 1.3rem;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      position: relative;
+      width: 100%;
+      height: 180px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #loveBtn {
+      background: #7f001c;
+      color: white;
+      box-shadow: 0 0 20px rgba(127, 0, 28, 0.4);
+    }
+
+    #runBtn {
+      position: absolute;
+      background: white;
+      color: #081827;
+      left: 55%;
+      top: 0;
+    }
+
+    .popup {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.2rem;
+      color: #ffb5c5;
+      animation: fade 0.5s ease;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      opacity: 0.5;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      h1 {
+        font-size: 2.7rem;
+      }
+
+      .subtitle {
+        font-size: 0.98rem;
+      }
+
+      .card {
+        padding: 24px;
+      }
+
+      .buttons {
+        height: 220px;
+      }
+
+      #runBtn {
+        left: 45%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <svg class="web web1" viewBox="0 0 100 100">
+    <path d="M0 0 L100 100 M50 0 L50 100 M0 50 L100 50 M20 20 Q50 50 80 20 M20 80 Q50 50 80 80" stroke="white" fill="none"/>
+  </svg>
+
+  <svg class="web web2" viewBox="0 0 100 100">
+    <path d="M0 0 L100 100 M50 0 L50 100 M0 50 L100 50 M20 20 Q50 50 80 20 M20 80 Q50 50 80 80" stroke="white" fill="none"/>
+  </svg>
+
+  <div class="container">
+
+    <section class="hero">
+      <div class="spider-icon">╱╲</div>
+
+      <h1>
+        para <span class="highlight">Gracielli</span>
+      </h1>
+
+      <p class="subtitle">
+        Talvez o Homem‑Aranha tenha Nova York.
+        <br>
+        E eu tenha você.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 class="title">uma mensagem pra você</h2>
+
+      <div class="message-box">
+        Feliz aniversário, meu amor.
+
+Eu queria conseguir colocar em palavras tudo o que sinto por você, mas às vezes parece impossível, porque nada parece suficiente quando se trata de você. Ainda assim, eu preciso tentar, porque você merece ouvir o quanto é amada.
+
+Eu te desejo todas as coisas boas que a vida pode oferecer. Desejo que seus sonhos aconteçam um por um, que você nunca perca essa luz linda que carrega dentro de si, e que a vida seja gentil com você em todos os momentos. Você é uma mulher incrível, forte, inteligente, linda, e merece o mundo inteiro aos seus pés.
+
+Eu espero continuar ao seu lado em cada conquista, em cada fase da sua vida, te lembrando todos os dias do quanto você é especial. Porque você realmente é. Você se tornou uma das partes mais importantes da minha vida, e eu não consigo imaginar meus dias sem você neles.
+
+Eu amo quando você fala coisas lindas pra mim, quando escreve poemas que fazem meu coração disparar e quando demonstra seu amor nos pequenos detalhes. Eu sei que talvez eu não seja tão boa com palavras quanto você, mas nem por um segundo eu quero que você duvide dos meus sentimentos. Tudo o que eu sinto por você é verdadeiro, intenso e gigante. Às vezes eu só não consigo transformar isso em frases tão bonitas quanto as que você merece ouvir.
+
+Tu entrou na minha vida e conseguiu destruir um muro dentro de mim que eu nem sabia que existia. Me fez sentir coisas que eu nunca tinha sentido antes, e cada vez que eu te vejo, parece que alguma coisa atravessa meu peito. É como se meu coração reconhecesse você antes mesmo da minha mente perceber.
+
+Você é luz. está nos seus olhos, no seu sorriso, na forma como você fala, na maneira como me trata e no jeito que consegue deixar tudo mais bonito só por existir. Penso em ti o tempo inteiro. Literalmente em todos os momentos do meu dia. Você mora nos meus pensamentos de uma forma tão natural que, mesmo quando estou distraída, ainda é você quem ocupa meu coração.
+
+Eu quero viver uma vida inteira ao seu lado. Quero me casar com você, construir memórias com você, dividir minhas manhãs, minhas noites, meus medos, minhas conquistas e tudo o que eu sou. Quero fazer parte não só da sua vida, mas da sua alma. Quero ser alguém que você olhe daqui muitos anos e ainda tenha certeza de que foi amor desde o começo.
+
+Obrigada por existir. Eu prometo nunca deixar de demonstrar o quanto você é importante pra mim.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="title">É você</h2>
+
+      <div style="display:flex; gap:25px; align-items:center; flex-wrap:wrap; margin-top:20px;">
+
+        <img
+          src="img/graci.jpeg"
+          alt="Capa do álbum"
+          style="width:220px; border-radius:22px; box-shadow:0 10px 30px rgba(0,0,0,0.35);"
+        >
+
+        <div style="flex:1; min-width:250px; line-height:2; opacity:0.88; font-size:1rem;">
+          <p>
+            É você
+            Meu desejo mais gostoso de viver
+            Você é o meu segredo, meu prazer
+            A maior felicidade que encontrei
+            Um amor que na verdade acreditei
+            É quem faz bater feliz meu coração
+            Pra você
+            Eu entrego minha vida em suas mãos
+            Faz de mim um prisioneiro da paixão
+            Só eu sei como eu preciso de você
+            Eu não posso nem pensar em te perder
+            Eu confesso que te amo, meu amor
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card annoy-box">
+      <p class="question">
+        Namora comigo, por favor!
+      </p>
+
+      <div class="buttons">
+        <button id="loveBtn">Sim</button>
+        <button id="runBtn">Não</button>
+      </div>
+
+      <div class="popup" id="popup">
+        Eu te amo, nenem
+      </div>
+    </section>
+
+    <footer>
+      feito especialmente para gracielli.
+    </footer>
+
+  </div>
+
+  <script>
+    const runBtn = document.getElementById('runBtn');
+    const loveBtn = document.getElementById('loveBtn');
+    const popup = document.getElementById('popup');
+
+    function moveButton() {
+      const maxX = window.innerWidth - 160;
+      const maxY = 180;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      runBtn.style.left = randomX + 'px';
+      runBtn.style.top = randomY + 'px';
+    }
+
+    runBtn.addEventListener('touchstart', moveButton);
+    runBtn.addEventListener('mouseover', moveButton);
+
+    loveBtn.addEventListener('click', () => {
+      popup.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
+
